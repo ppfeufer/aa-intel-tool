@@ -28,6 +28,7 @@ ______________________________________________________________________
     - [Chat Scan](#chat-scan)
     - [D-Scan](#d-scan)
     - [Fleet Composition](#fleet-composition)
+- [Requirements](#requirements)
 - [Installation](#installation)
   - [Step 1: Install the Package](#step-1-install-the-package)
   - [Step 2: Configure Alliance Auth](#step-2-configure-alliance-auth)
@@ -71,6 +72,24 @@ See [Settings](#settings) section for details.
 #### Fleet Composition<a name="fleet-composition"></a>
 
 ![Image: Fleet Composition Module]
+
+<!-- requirements:generated:start -->
+
+## Requirements<a name="requirements"></a>
+
+> [!NOTE]
+>
+> All requirements except Python are installed or updated automatically if needed.
+>
+> If the required Alliance Auth version is higher than your installed version, update Alliance Auth manually first to prevent issues.
+
+| Requirement                                                            | Version constraint |
+| ---------------------------------------------------------------------- | ------------------ |
+| Python                                                                 | `>=3.11,<3.15`     |
+| [Alliance Auth](https://pypi.org/project/allianceauth/)                | `>=5.5,<6`         |
+| [Django EVEOnline SDE](https://pypi.org/project/django-eveonline-sde/) | `>=2`              |
+
+<!-- requirements:generated:end -->
 
 ## Installation<a name="installation"></a>
 
