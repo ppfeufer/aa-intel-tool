@@ -42,6 +42,8 @@ ______________________________________________________________________
     - [Nginx](#nginx)
 - [Settings](#settings)
 - [Changelog](#changelog)
+  - [4.4.0 - 2026-11-03](#440---2026-11-03)
+    - [Changed](#changed)
 - [Translation Status](#translation-status)
 - [Contributing](#contributing)
 
@@ -257,9 +259,19 @@ your `local.py`.
 > bottleneck might be your browser refusing to render the results page.
 > (Source: Trust me, bro…)
 
+<!-- changelog:generated:start -->
+
 ## Changelog<a name="changelog"></a>
 
-See [CHANGELOG.md]
+### [4.4.0](https://github.com/ppfeufer/aa-intel-tool/compare/v4.3.0...v4.4.0) - 2026-11-03<a name="440---2026-11-03"></a>
+
+#### Changed<a name="changed"></a>
+
+- Use `.pk` instead of `.hash` when referring to the Scan model's primary key
+
+See the [full changelog](https://github.com/ppfeufer/aa-intel-tool/blob/master/CHANGELOG.md).
+
+<!-- changelog:generated:end -->
 
 ## Translation Status<a name="translation-status"></a>
 
@@ -297,7 +309,6 @@ Please make sure to read the [Contribution Guidelines].\
 [badge: translation status]: https://weblate.ppfeufer.de/widget/alliance-auth-apps/aa-intel-tool/svg-badge.svg "Translation Status"
 [badge: version]: https://img.shields.io/pypi/v/aa-intel-tool?label=release "Version"
 [black code formatter documentation]: http://black.readthedocs.io/en/latest/
-[changelog.md]: https://github.com/ppfeufer/aa-intel-tool/blob/master/CHANGELOG.md
 [code of conduct]: https://github.com/ppfeufer/aa-intel-tool/blob/master/CODE_OF_CONDUCT.md
 [contribution guidelines]: https://github.com/ppfeufer/aa-intel-tool/blob/master/CONTRIBUTING.md "Contribution Guidelines"
 [image: chat scan module]: https://raw.githubusercontent.com/ppfeufer/aa-intel-tool/master/docs/images/presentation/chat-scan.jpg "Chat Scan Module"
