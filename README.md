@@ -42,8 +42,9 @@ ______________________________________________________________________
     - [Nginx](#nginx)
 - [Settings](#settings)
 - [Changelog](#changelog)
-  - [4.4.0 - 2026-11-03](#440---2026-11-03)
+  - [4.5.0 - 2026-12-07](#450---2026-12-07)
     - [Changed](#changed)
+    - [Removed](#removed)
 - [Translation Status](#translation-status)
 - [Contributing](#contributing)
 
@@ -87,7 +88,7 @@ See [Settings](#settings) section for details.
 
 | Requirement                                                            | Version constraint |
 | ---------------------------------------------------------------------- | ------------------ |
-| Python                                                                 | `>=3.11,<3.15`     |
+| Python                                                                 | `>=3.12,<3.15`     |
 | [Alliance Auth](https://pypi.org/project/allianceauth/)                | `>=5.5,<6`         |
 | [Django EVEOnline SDE](https://pypi.org/project/django-eveonline-sde/) | `>=2`              |
 
@@ -107,7 +108,7 @@ Make sure you're in the virtual environment (venv) of your Alliance Auth
 installation Then install the latest release directly from PyPi.
 
 ```shell
-pip install aa-intel-tool==4.4.0
+pip install aa-intel-tool==4.5.0
 ```
 
 ### Step 2: Configure Alliance Auth<a name="step-2-configure-alliance-auth"></a>
@@ -263,11 +264,15 @@ your `local.py`.
 
 ## Changelog<a name="changelog"></a>
 
-### [4.4.0](https://github.com/ppfeufer/aa-intel-tool/compare/v4.3.0...v4.4.0) - 2026-11-03<a name="440---2026-11-03"></a>
+### [4.5.0](https://github.com/ppfeufer/aa-intel-tool/compare/v4.4.0...v4.5.0) - 2026-12-07<a name="450---2026-12-07"></a>
 
 #### Changed<a name="changed"></a>
 
-- Use `.pk` instead of `.hash` when referring to the Scan model's primary key
+- Bump `django-eveonline-sde` dependency to >=2.0.0
+
+#### Removed<a name="removed"></a>
+
+- Support for Python 3.11
 
 See the [full changelog](https://github.com/ppfeufer/aa-intel-tool/blob/master/CHANGELOG.md).
 
