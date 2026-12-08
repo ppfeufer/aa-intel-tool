@@ -9,10 +9,12 @@ from typing import Any
 from aiopenapi3 import ContentTypeError, RequestError
 from httpx2 import Response
 
-# Alliance Auth
-from allianceauth.services.hooks import get_extension_logger
+# Django ESI
 from esi.exceptions import HTTPClientError, HTTPNotModified
 from esi.openapi_clients import ESIClientProvider, EsiOperation
+
+# Alliance Auth
+from allianceauth.services.hooks import get_extension_logger
 
 # AA Intel Tool
 from aa_intel_tool import (
