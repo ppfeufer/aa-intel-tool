@@ -9,7 +9,7 @@ from unittest.mock import MagicMock, patch
 # Third Party
 from aiopenapi3 import ContentTypeError, RequestError
 
-# Alliance Auth
+# Django ESI
 from esi.exceptions import HTTPClientError, HTTPNotModified
 
 # AA Intel Tool
