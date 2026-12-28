@@ -4,6 +4,7 @@ Test for the providers module.
 
 # Standard Library
 import logging
+from http import HTTPStatus
 from unittest.mock import MagicMock, patch
 
 # Third Party
@@ -12,14 +13,16 @@ from aiopenapi3 import ContentTypeError, RequestError
 # Django ESI
 from esi.exceptions import HTTPClientError, HTTPNotModified
 
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA Intel Tool
 from aa_intel_tool import __title__, providers
 from aa_intel_tool.providers.applogger import AppLogger
 from aa_intel_tool.providers.esi import ESIHandler
-from aa_intel_tool.tests import BaseTestCase
 
 
-class TestAppLogger(BaseTestCase):
+class TestAppLogger(NoSocketsTestCase):
     """
     Test the AppLogger provider.
     """
@@ -57,7 +60,7 @@ class TestAppLogger(BaseTestCase):
         self.assertIn(f"[{__title__}] ", log.output[0])
 
 
-class TestESIHandlerResult(BaseTestCase):
+class TestESIHandlerResult(NoSocketsTestCase):
     """
     Test the ESIHandler.result method.
     """
@@ -177,7 +180,7 @@ class TestESIHandlerResult(BaseTestCase):
         """
 
         # HTTPClientError requires status_code, headers and data; construct with dummy values
-        client_exc = HTTPClientError(500, {}, None)
+        client_exc = HTTPClientError(HTTPStatus.INTERNAL_SERVER_ERROR, {}, None)
         # RequestError requires operation, request, data and parameters
         request_exc = RequestError(None, None, None, None)
 
@@ -220,7 +223,7 @@ class TestESIHandlerResult(BaseTestCase):
         )
 
 
-class TestESIHandlerGetAlliancesAllianceId(BaseTestCase):
+class TestESIHandlerGetAlliancesAllianceId(NoSocketsTestCase):
     """
     Test the ESIHandler.get_alliances_alliance_id method.
     """
@@ -321,7 +324,7 @@ class TestESIHandlerGetAlliancesAllianceId(BaseTestCase):
             mock_result.assert_called_once()
 
 
-class TestESIHandlerGetCorporationsCorporationId(BaseTestCase):
+class TestESIHandlerGetCorporationsCorporationId(NoSocketsTestCase):
     """
     Test the ESIHandler.get_corporations_corporation_id method.
     """
@@ -409,7 +412,7 @@ class TestESIHandlerGetCorporationsCorporationId(BaseTestCase):
             mock_result.assert_called_once()
 
 
-class TestGetUniverseFactions(BaseTestCase):
+class TestGetUniverseFactions(NoSocketsTestCase):
     """
     Test the ESIHandler.get_universe_factions method.
     """
@@ -474,7 +477,7 @@ class TestGetUniverseFactions(BaseTestCase):
             mock_result.assert_called_once()
 
 
-class TestPostCharactersAffiliation(BaseTestCase):
+class TestPostCharactersAffiliation(NoSocketsTestCase):
     """
     Test the ESIHandler.post_characters_affiliation method.
     """
@@ -533,7 +536,7 @@ class TestPostCharactersAffiliation(BaseTestCase):
             mock_result.assert_called_once()
 
 
-class TestPostUniverseIds(BaseTestCase):
+class TestPostUniverseIds(NoSocketsTestCase):
     """
     Test the ESIHandler.post_universe_ids method.
     """

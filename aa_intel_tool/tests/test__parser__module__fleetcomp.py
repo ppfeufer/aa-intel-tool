@@ -6,6 +6,9 @@ Unit tests for the fleetcomp parser module.
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA Intel Tool
 from aa_intel_tool.exceptions import ParserError
 from aa_intel_tool.models import Scan, ScanData
@@ -16,10 +19,9 @@ from aa_intel_tool.parser.module.fleetcomp import (
     parse_line,
     update_ships,
 )
-from aa_intel_tool.tests import BaseTestCase
 
 
-class TestGetFleetComposition(BaseTestCase):
+class TestGetFleetComposition(NoSocketsTestCase):
     """
     Test cases for the get_fleet_composition function.
     """
@@ -163,7 +165,7 @@ class TestGetFleetComposition(BaseTestCase):
                 get_fleet_composition(pilots=pilots, ships=ships)
 
 
-class TestParseLine(BaseTestCase):
+class TestParseLine(NoSocketsTestCase):
     """
     Test cases for the parse_line function.
     """
@@ -194,7 +196,7 @@ class TestParseLine(BaseTestCase):
         )
 
 
-class TestUpdateShips(BaseTestCase):
+class TestUpdateShips(NoSocketsTestCase):
     """
     Test cases for the update_ships function.
     """
@@ -283,7 +285,7 @@ class TestUpdateShips(BaseTestCase):
         self.assertEqual(result["type"], {"": {"count": 1}})
 
 
-class TestHandleFleetCompositionAndParticipation(BaseTestCase):
+class TestHandleFleetCompositionAndParticipation(NoSocketsTestCase):
     """
     Test cases for the handle_fleet_composition_and_participation function.
     """
@@ -390,7 +392,7 @@ class TestHandleFleetCompositionAndParticipation(BaseTestCase):
             self.assertEqual(result, (fleet_composition, None))
 
 
-class TestParse(BaseTestCase):
+class TestParse(NoSocketsTestCase):
     """
     Test cases for the parse function.
     """

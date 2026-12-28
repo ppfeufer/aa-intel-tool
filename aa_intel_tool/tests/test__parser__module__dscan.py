@@ -7,6 +7,9 @@ import importlib
 from unittest import mock
 from unittest.mock import MagicMock, patch
 
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA Intel Tool
 from aa_intel_tool.exceptions import ParserError
 from aa_intel_tool.models import Scan, ScanData
@@ -21,10 +24,9 @@ from aa_intel_tool.parser.module.dscan import (
     _is_on_grid,
     parse,
 )
-from aa_intel_tool.tests import BaseTestCase
 
 
-class TestParseDScan(BaseTestCase):
+class TestParseDScan(NoSocketsTestCase):
     """
     Testing the D-Scan parser
     """
@@ -165,7 +167,7 @@ class TestParseDScan(BaseTestCase):
             self.assertEqual(result, mock_safe_scan_to_db.return_value)
 
 
-class TestHelperGetScanDetails(BaseTestCase):
+class TestHelperGetScanDetails(NoSocketsTestCase):
     """
     Testing the _get_scan_details helper function
     """
@@ -246,7 +248,7 @@ class TestHelperGetScanDetails(BaseTestCase):
         self.assertEqual(eve_ids["ongrid"], [35841])
 
 
-class TestHelperGetAnsiblexJumpgateDestination(BaseTestCase):
+class TestHelperGetAnsiblexJumpgateDestination(NoSocketsTestCase):
     """
     Testing the _get_ansiblex_jumpgate_destination helper function
     """
@@ -279,7 +281,7 @@ class TestHelperGetAnsiblexJumpgateDestination(BaseTestCase):
             _get_ansiblex_jumpgate_destination(ansiblex_name)
 
 
-class TestHelperGetStarbasesOnGrid(BaseTestCase):
+class TestHelperGetStarbasesOnGrid(NoSocketsTestCase):
     """
     Testing the _get_starbases_on_grid helper function
     """
@@ -376,7 +378,7 @@ class TestHelperGetStarbasesOnGrid(BaseTestCase):
             self.assertEqual(result[0]["count"], 2)
 
 
-class TestHelperGetDeployablesOnGrid(BaseTestCase):
+class TestHelperGetDeployablesOnGrid(NoSocketsTestCase):
     """
     Testing the _get_deployables_on_grid helper function
     """
@@ -473,7 +475,7 @@ class TestHelperGetDeployablesOnGrid(BaseTestCase):
             self.assertEqual(result[0]["count"], 2)
 
 
-class TestHelperGetUpwellStructuresOnGrid(BaseTestCase):
+class TestHelperGetUpwellStructuresOnGrid(NoSocketsTestCase):
     """
     Testing the _get_upwell_structures_on_grid helper function
     """
@@ -576,7 +578,7 @@ class TestHelperGetUpwellStructuresOnGrid(BaseTestCase):
             self.assertEqual(result[0]["name"], "Ansiblex Jump Gate » System ABC")
 
 
-class TestHelperGetShips(BaseTestCase):
+class TestHelperGetShips(NoSocketsTestCase):
     """
     Testing the _get_ships helper function
     """
@@ -785,7 +787,7 @@ class TestHelperGetShips(BaseTestCase):
             self.assertEqual(result["all"][0]["mass"], 1500)
 
 
-class TestHelperGetTypeInfoDict(BaseTestCase):
+class TestHelperGetTypeInfoDict(NoSocketsTestCase):
     """
     Testing the _get_type_info_dict helper function
     """
@@ -847,7 +849,7 @@ class TestHelperGetTypeInfoDict(BaseTestCase):
             _get_type_info_dict(eve_type)
 
 
-class TestHelperIsOnGrid(BaseTestCase):
+class TestHelperIsOnGrid(NoSocketsTestCase):
     """
     Testing the _is_on_grid helper function
     """
