@@ -2,13 +2,15 @@
 Tests for the parsers' DB helper => aa_intel_tool/parser/helper/db.py
 """
 
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA Intel Tool
 from aa_intel_tool.models import Scan, ScanData
 from aa_intel_tool.parser.helper.db import safe_scan_to_db
-from aa_intel_tool.tests import BaseTestCase
 
 
-class TestParserHelperDb(BaseTestCase):
+class TestParserHelperDb(NoSocketsTestCase):
     """
     The tests
     """

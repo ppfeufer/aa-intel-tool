@@ -9,12 +9,14 @@ from unittest.mock import patch
 # Django
 from django.utils.timezone import now
 
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA Intel Tool
 from aa_intel_tool.tasks import housekeeping
-from aa_intel_tool.tests import BaseTestCase
 
 
-class TestHousekeeping(BaseTestCase):
+class TestHousekeeping(NoSocketsTestCase):
     """
     Tests for the housekeeping task
     """

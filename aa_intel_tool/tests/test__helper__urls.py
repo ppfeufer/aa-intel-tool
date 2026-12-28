@@ -5,12 +5,14 @@ Unit tests for the helper.urls helper.
 # Standard Library
 from unittest.mock import patch
 
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA Intel Tool
 from aa_intel_tool.helper.urls import reverse_absolute
-from aa_intel_tool.tests import BaseTestCase
 
 
-class TestReverseAbsolute(BaseTestCase):
+class TestReverseAbsolute(NoSocketsTestCase):
     """
     Test reverse_absolute helper
     """

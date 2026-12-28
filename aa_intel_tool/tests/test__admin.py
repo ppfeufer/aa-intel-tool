@@ -7,13 +7,15 @@ from django.contrib import admin
 from django.test import RequestFactory
 from django.urls import reverse
 
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA Intel Tool
 from aa_intel_tool.admin import BaseReadOnlyAdminMixin, ScanAdmin
 from aa_intel_tool.models import Scan
-from aa_intel_tool.tests import BaseTestCase
 
 
-class TestBaseReadOnlyAdminMixin(BaseTestCase):
+class TestBaseReadOnlyAdminMixin(NoSocketsTestCase):
     """
     Test the BaseReadOnlyAdminMixin class
     """
@@ -61,7 +63,7 @@ class TestBaseReadOnlyAdminMixin(BaseTestCase):
         self.assertFalse(BaseReadOnlyAdminMixin.has_delete_permission(request))
 
 
-class TestScanAdmin(BaseTestCase):
+class TestScanAdmin(NoSocketsTestCase):
     """
     Test the ScanAdmin class
     """

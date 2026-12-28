@@ -10,13 +10,15 @@ from unittest.mock import Mock, patch
 from django.test import RequestFactory
 from django.urls import reverse
 
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA Intel Tool
 from aa_intel_tool.models import ScanData
-from aa_intel_tool.tests import BaseTestCase
 from aa_intel_tool.views.ajax import get_scan_data
 
 
-class TestGetScanData(BaseTestCase):
+class TestGetScanData(NoSocketsTestCase):
     """
     Tests for the get_scan_data AJAX view
     """

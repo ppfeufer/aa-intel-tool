@@ -5,11 +5,13 @@ Testing the parsers
 # Standard Library
 from unittest.mock import MagicMock, patch
 
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA Intel Tool
 from aa_intel_tool.exceptions import ParserError
 from aa_intel_tool.parser.general import check_intel_type, parse_intel
-from aa_intel_tool.tests import BaseTestCase
-from aa_intel_tool.tests.utils import (
+from aa_intel_tool.tests.fixtures.scan_data import (
     load_chatscan_faulty_txt,
     load_chatscan_txt,
     load_dscan_txt,
@@ -17,7 +19,7 @@ from aa_intel_tool.tests.utils import (
 )
 
 
-class TestCheckIntelType(BaseTestCase):
+class TestCheckIntelType(NoSocketsTestCase):
     """
     Test the check_intel_type function
     """
@@ -136,7 +138,7 @@ class TestCheckIntelType(BaseTestCase):
             parse_intel(form_data=form_data)
 
 
-class TestParseIntel(BaseTestCase):
+class TestParseIntel(NoSocketsTestCase):
     """
     Test the parse_intel function
     """

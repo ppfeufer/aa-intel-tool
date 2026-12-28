@@ -5,6 +5,9 @@ Test cases for the chatlist parser module.
 # Standard Library
 from unittest.mock import MagicMock, patch
 
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA Intel Tool
 from aa_intel_tool.exceptions import ParserError
 from aa_intel_tool.models import Scan
@@ -17,10 +20,9 @@ from aa_intel_tool.parser.module.chatlist import (
     _parse_corporation_info,
     parse,
 )
-from aa_intel_tool.tests import BaseTestCase
 
 
-class TestParse(BaseTestCase):
+class TestParse(NoSocketsTestCase):
     """
     Test cases for the parse function in the chatlist module.
     """
@@ -162,7 +164,7 @@ class TestParse(BaseTestCase):
         self.assertIsInstance(result, Scan)
 
 
-class TestParseChatScanData(BaseTestCase):
+class TestParseChatScanData(NoSocketsTestCase):
     """
     Test the _parse_chatscan_data function
     """
@@ -320,7 +322,7 @@ class TestParseChatScanData(BaseTestCase):
         self.assertEqual(result["corporations"][1]["count"], 1)
 
 
-class TestParseCharacterInfo(BaseTestCase):
+class TestParseCharacterInfo(NoSocketsTestCase):
     """
     Test the _parse_character_info function
     """
@@ -386,7 +388,7 @@ class TestParseCharacterInfo(BaseTestCase):
         self.assertEqual(result["alliance"]["name"], "Unaffiliated")
 
 
-class TestParseCorporationInfo(BaseTestCase):
+class TestParseCorporationInfo(NoSocketsTestCase):
     """
     Test the _parse_corporation_info function
     """
@@ -462,7 +464,7 @@ class TestParseCorporationInfo(BaseTestCase):
         self.assertNotIn("zkillboard", result)
 
 
-class TestParseAllianceInfo(BaseTestCase):
+class TestParseAllianceInfo(NoSocketsTestCase):
     """
     Test the _parse_alliance_info function
     """
@@ -557,7 +559,7 @@ class TestParseAllianceInfo(BaseTestCase):
         self.assertNotIn("zkillboard", result)
 
 
-class TestGetUnaffiliatedAllianceInfo(BaseTestCase):
+class TestGetUnaffiliatedAllianceInfo(NoSocketsTestCase):
     """
     Test the _get_unaffiliated_alliance_info function
     """
@@ -583,7 +585,10 @@ class TestGetUnaffiliatedAllianceInfo(BaseTestCase):
         self.assertEqual(result["logo"], "mock_logo_url")
 
     @patch("aa_intel_tool.parser.module.chatlist.eveimageserver.alliance_logo_url")
-    def handles_logo_url_generation(self, mock_alliance_logo_url):
+    def test_handles_logo_url_generation(
+        self,
+        mock_alliance_logo_url,
+    ) -> None:
         """
         Test should generate the correct logo URL for the unaffiliated alliance
 
@@ -601,7 +606,7 @@ class TestGetUnaffiliatedAllianceInfo(BaseTestCase):
         self.assertEqual(result["logo"], "mock_logo_url")
 
 
-class TestGetCharacterInfo(BaseTestCase):
+class TestGetCharacterInfo(NoSocketsTestCase):
     """
     Test the _get_character_info function
     """

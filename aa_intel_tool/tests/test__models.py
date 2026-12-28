@@ -8,12 +8,14 @@ from unittest.mock import patch
 # Django
 from django.db import IntegrityError
 
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA Intel Tool
 from aa_intel_tool.models import Scan, ScanData
-from aa_intel_tool.tests import BaseTestCase
 
 
-class TestScanModel(BaseTestCase):
+class TestScanModel(NoSocketsTestCase):
     """
     Test the Scan model
     """
@@ -130,7 +132,7 @@ class TestScanModel(BaseTestCase):
         self.assertNotEqual(first=str(scan), second=expected_hash)
 
 
-class TestScanDataModel(BaseTestCase):
+class TestScanDataModel(NoSocketsTestCase):
     """
     Test the ScanData model
     """

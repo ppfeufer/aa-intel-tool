@@ -10,15 +10,17 @@ from unittest import mock
 from django.conf import settings
 from django.test import override_settings
 
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA Intel Tool
 from aa_intel_tool import app_settings
 from aa_intel_tool.app_settings import AppSettings, _clean_setting, debug_enabled
-from aa_intel_tool.tests import BaseTestCase
 
 SETTINGS_PATH = "aa_intel_tool.app_settings"
 
 
-class TestHelperCleanSetting(BaseTestCase):
+class TestHelperCleanSetting(NoSocketsTestCase):
     """
     Tests for the _clean_setting helper function
     """
@@ -215,7 +217,7 @@ class TestHelperCleanSetting(BaseTestCase):
         self.assertIsNone(result)
 
 
-class TestAppSettings(BaseTestCase):
+class TestAppSettings(NoSocketsTestCase):
     """
     Tests for App Settings
     """

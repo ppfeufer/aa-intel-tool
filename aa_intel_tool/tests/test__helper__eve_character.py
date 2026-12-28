@@ -11,6 +11,7 @@ from allianceauth.eveonline.models import (
     EveAllianceInfo,
     EveCorporationInfo,
 )
+from allianceauth.utils.testing import NoSocketsTestCase
 
 # AA Intel Tool
 from aa_intel_tool.helper.eve_character import (
@@ -26,10 +27,10 @@ from aa_intel_tool.helper.eve_character import (
     temp_corp_data,
 )
 from aa_intel_tool.providers.esi import ESIHandler
-from aa_intel_tool.tests import BaseTestCase, random_id
+from aa_intel_tool.tests import random_id
 
 
-class TestCreateAlliance(BaseTestCase):
+class TestCreateAlliance(NoSocketsTestCase):
     """
     Test the _create_alliance function.
     """
@@ -123,7 +124,7 @@ class TestCreateAlliance(BaseTestCase):
             mock_create_alliance.assert_not_called()
 
 
-class TestCreateCorporation(BaseTestCase):
+class TestCreateCorporation(NoSocketsTestCase):
     """
     Test the _create_corporation function.
     """
@@ -216,7 +217,7 @@ class TestCreateCorporation(BaseTestCase):
             mock_create_corporation.assert_not_called()
 
 
-class TestGetCorporationInfoFromAffiliation(BaseTestCase):
+class TestGetCorporationInfoFromAffiliation(NoSocketsTestCase):
     """
     Test the _get_corporation_info_from_affiliation function.
     """
@@ -282,7 +283,7 @@ class TestGetCorporationInfoFromAffiliation(BaseTestCase):
             mock_fetch.assert_called_once_with(corporation_id=99999, use_etag=False)
 
 
-class TestGetAllianceInfofromAffiliation(BaseTestCase):
+class TestGetAllianceInfofromAffiliation(NoSocketsTestCase):
     """
     Test the _get_alliance_info_from_affiliation function.
     """
@@ -339,7 +340,7 @@ class TestGetAllianceInfofromAffiliation(BaseTestCase):
         self.assertIsNone(result)
 
 
-class TestFetchAffiliationsWithRetry(BaseTestCase):
+class TestFetchAffiliationsWithRetry(NoSocketsTestCase):
     """
     Test the _fetch_affiliations_with_retry function.
     """
@@ -426,7 +427,7 @@ class TestFetchAffiliationsWithRetry(BaseTestCase):
             mock_post.assert_called_once_with(ids=[1])
 
 
-class TestFetchIdsWithRetry(BaseTestCase):
+class TestFetchIdsWithRetry(NoSocketsTestCase):
     """
     Test the _fetch_ids_with_retry function.
     """
@@ -544,7 +545,7 @@ class TestFetchIdsWithRetry(BaseTestCase):
             mock_post.assert_called_once_with(names=["TestName"])
 
 
-class TestCreateCharacters(BaseTestCase):
+class TestCreateCharacters(NoSocketsTestCase):
     """
     Test the create_characters function.
     """
@@ -800,7 +801,7 @@ class TestCreateCharacters(BaseTestCase):
             mock_create_corporation.assert_called_once_with({123})
 
 
-class TestFetchCharacterIdsFromEsi(BaseTestCase):
+class TestFetchCharacterIdsFromEsi(NoSocketsTestCase):
     """
     Test the fetch_character_ids_from_esi function.
     """

@@ -2,12 +2,14 @@
 Test for the data_structures helper => aa_intel_tool/helper/data_structure.py
 """
 
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA Intel Tool
 from aa_intel_tool.helper.data_structure import dict_to_list
-from aa_intel_tool.tests import BaseTestCase
 
 
-class TestHelperDataStructures(BaseTestCase):
+class TestHelperDataStructures(NoSocketsTestCase):
     """
     Test the data_structures helper
     """
