@@ -1,3 +1,6 @@
-{% load sri %}
+{% load aa_intel_tool static %}
 
-{% sri_static "aa_intel_tool/javascript/aa-intel-tool-dscan-highlight.min.js" %}
+
+{% with dscan_highlight_js="aa_intel_tool/javascript/aa-intel-tool-dscan-highlight.min.js" %}
+    <script src="{% static dscan_highlight_js %}"{% intel_tool_sri dscan_highlight_js %}></script>
+{% endwith %}

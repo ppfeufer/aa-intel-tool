@@ -1,9 +1,11 @@
-{% load sri %}
+{% load aa_intel_tool static %}
 
 {% include "aa_intel_tool/bundles/aa-intel-tool-scan-result-common-js.html" %}
 {% include "aa_intel_tool/bundles/aa-intel-tool-fleetcomposition-highlight-js.html" %}
 
-{% sri_static "aa_intel_tool/javascript/aa-intel-tool-fleetcomposition.min.js" %}
+{% with fleetcomp_js="aa_intel_tool/javascript/aa-intel-tool-fleetcomposition.min.js" %}
+    <script src="{% static fleetcomp_js %}"{% intel_tool_sri fleetcomp_js %}></script>
+{% endwith %}
 
 {% if app_settings.INTELTOOL_ENABLE_MODULE_CHATSCAN %}
     {% include "aa_intel_tool/bundles/aa-intel-tool-chatscan-highlight-js.html" with common_already_loaded=True %}

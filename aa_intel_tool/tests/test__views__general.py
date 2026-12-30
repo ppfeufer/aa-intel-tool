@@ -18,7 +18,7 @@ from allianceauth.utils.testing import NoSocketsTestCase
 # AA Intel Tool
 from aa_intel_tool.exceptions import ParserError
 from aa_intel_tool.models import Scan
-from aa_intel_tool.tests import random_id
+from aa_intel_tool.tests.fixtures.randomise import random_id
 from aa_intel_tool.views.general import index, intel_scan
 
 

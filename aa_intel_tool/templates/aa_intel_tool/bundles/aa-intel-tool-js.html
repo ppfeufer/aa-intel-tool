@@ -1,3 +1,5 @@
-{% load sri %}
+{% load aa_intel_tool static %}
 
-{% sri_static "aa_intel_tool/javascript/aa-intel-tool.min.js" %}
+{% with aa_intel_tool_js="aa_intel_tool/javascript/aa-intel-tool.min.js" %}
+    <script src="{% static aa_intel_tool_js %}"{% intel_tool_sri aa_intel_tool_js %}></script>
+{% endwith %}

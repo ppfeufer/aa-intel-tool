@@ -1,3 +1,5 @@
-{% load sri %}
+{% load aa_intel_tool static %}
 
-{% sri_static "aa_intel_tool/css/aa-intel-tool.min.css" %}
+{% with aa_intel_tool_css="aa_intel_tool/css/aa-intel-tool.min.css" %}
+    <link href="{% static aa_intel_tool_css %}" rel="stylesheet"{% intel_tool_sri aa_intel_tool_css %}>
+{% endwith %}

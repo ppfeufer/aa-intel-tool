@@ -1,3 +1,5 @@
-{% load sri %}
+{% load aa_intel_tool static %}
 
-{% sri_static "aa_intel_tool/javascript/aa-intel-tool-chatscan-highlight.min.js" %}
+{% with chatscan_highlight_js="aa_intel_tool/javascript/aa-intel-tool-chatscan-highlight.min.js" %}
+    <script src="{% static chatscan_highlight_js %}"{% intel_tool_sri chatscan_highlight_js %}></script>
+{% endwith %}
