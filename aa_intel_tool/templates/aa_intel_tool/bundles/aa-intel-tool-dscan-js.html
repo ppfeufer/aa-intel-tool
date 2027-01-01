@@ -1,8 +1,8 @@
-{% load aa_intel_tool static %}
+{% load aa_sri static %}
 
 {% include "aa_intel_tool/bundles/aa-intel-tool-scan-result-common-js.html" %}
 {% include "aa_intel_tool/bundles/aa-intel-tool-dscan-highlight-js.html" %}
 
 {% with dscan_js="aa_intel_tool/javascript/aa-intel-tool-dscan.min.js" %}
-    <script src="{% static dscan_js %}"{% intel_tool_sri dscan_js %}></script>
+    <script src="{% static dscan_js %}"{% aa_sri dscan_js %}></script>
 {% endwith %}

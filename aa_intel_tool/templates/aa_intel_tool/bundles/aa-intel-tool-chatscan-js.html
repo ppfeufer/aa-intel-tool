@@ -1,4 +1,4 @@
-{% load aa_intel_tool static %}
+{% load aa_sri static %}
 
 {% if not common_already_loaded %}
     {% include "aa_intel_tool/bundles/aa-intel-tool-scan-result-common-js.html" %}
@@ -6,5 +6,5 @@
 {% endif %}
 
 {% with chatscan_js="aa_intel_tool/javascript/aa-intel-tool-chatscan.min.js" %}
-    <script src="{% static chatscan_js %}"{% intel_tool_sri chatscan_js %}></script>
+    <script src="{% static chatscan_js %}"{% aa_sri chatscan_js %}></script>
 {% endwith %}
