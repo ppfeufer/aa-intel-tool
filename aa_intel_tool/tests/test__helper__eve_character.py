@@ -27,7 +27,7 @@ from aa_intel_tool.helper.eve_character import (
     temp_corp_data,
 )
 from aa_intel_tool.providers.esi import ESIHandler
-from aa_intel_tool.tests import random_id
+from aa_intel_tool.tests.fixtures.randomise import random_id
 
 
 class TestCreateAlliance(NoSocketsTestCase):

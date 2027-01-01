@@ -1,3 +1,5 @@
-{% load sri %}
+{% load aa_sri static %}
 
-{% sri_static "aa_intel_tool/javascript/aa-intel-tool-scan-result-common.min.js" %}
+{% with common_js="aa_intel_tool/javascript/aa-intel-tool-scan-result-common.min.js" %}
+    <script src="{% static common_js %}"{% aa_sri common_js %}></script>
+{% endwith %}

@@ -1,3 +1,5 @@
-{% load sri %}
+{% load aa_sri static %}
 
-{% sri_static "aa_intel_tool/javascript/aa-intel-tool-fleetcomposition-highlight.min.js" %}
+{% with fleetcomp_highlight_js="aa_intel_tool/javascript/aa-intel-tool-fleetcomposition-highlight.min.js" %}
+    <script src="{% static fleetcomp_highlight_js %}"{% aa_sri fleetcomp_highlight_js %}></script>
+{% endwith %}
